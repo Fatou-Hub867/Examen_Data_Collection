@@ -1,0 +1,18 @@
+# Dossiers locaux : jamais suivis
+.claude/
+.streamlit/
+.vscode/
+
+# Environnement virtuel
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Système
+.DS_Store
+Thumbs.db
+desktop.ini
