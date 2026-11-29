@@ -1,0 +1,23 @@
+[theme]
+base = "light"
+primaryColor = "#E0218A"
+backgroundColor = "#FFF6FA"
+secondaryBackgroundColor = "#FBEEF4"
+textColor = "#141014"
+font = "DM Sans:https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap, sans-serif"
+headingFont = "DM Serif Display:https://fonts.googleapis.com/css2?family=DM+Serif+Display&display=swap, serif"
+baseRadius = "8px"
+borderColor = "#F2D5E4"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#141014"
+secondaryBackgroundColor = "#241B21"
+textColor = "#EDE3E8"
+borderColor = "#3A2E35"
+
+[server]
+headless = true
+
+[client]
+toolbarMode = "viewer"
