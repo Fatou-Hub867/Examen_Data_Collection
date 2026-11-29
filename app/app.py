@@ -39,6 +39,44 @@ GRIS = "#6B5A64"
 PALETTE = [ROSE, NOIR, "#9D4EDD", "#F78FC0", "#5A189A"]
 ECHELLE_ROSE = ["#FFE6F2", "#FFB3D6", "#F06BAE", ROSE, "#7A0B43"]
 
+# Thème appliqué par l'application elle-même : il ne dépend ni d'un fichier .streamlit/config.toml
+# ni du dossier depuis lequel on lance « streamlit run » (local ou Streamlit Cloud).
+THEME = {
+    "theme.base": "light",
+    "theme.primaryColor": ROSE,
+    "theme.backgroundColor": ROSE_PALE,
+    "theme.secondaryBackgroundColor": "#FBEEF4",
+    "theme.textColor": NOIR,
+    "theme.font": "DM Sans:https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;"
+                  "9..40,700&display=swap, sans-serif",
+    "theme.headingFont": "DM Serif Display:https://fonts.googleapis.com/css2?family=DM+Serif+Display"
+                         "&display=swap, serif",
+    "theme.baseRadius": "8px",
+    "theme.borderColor": BORD,
+    "theme.showWidgetBorder": True,
+    "theme.sidebar.backgroundColor": NOIR,
+    "theme.sidebar.secondaryBackgroundColor": "#241B21",
+    "theme.sidebar.textColor": "#EDE3E8",
+    "theme.sidebar.borderColor": "#3A2E35",
+    "client.toolbarMode": "viewer",
+}
+
+
+def appliquer_theme():
+    """Charge le thème une seule fois par serveur, puis recharge la page pour l'afficher."""
+    from streamlit import config
+    import streamlit.components.v1 as components
+    manquants = {cle: val for cle, val in THEME.items() if config.get_option(cle) != val}
+    if manquants:
+        for cle, val in manquants.items():
+            config.set_option(cle, val)
+        # le navigateur ne lit le thème qu'à l'ouverture de la page : on la recharge une fois
+        components.html("<script>window.parent.location.reload()</script>", height=0)
+        st.stop()
+
+
+appliquer_theme()
+
 st.set_page_config(page_title="Data Collection", page_icon="🌸", layout="wide")
 
 st.markdown(f"""
@@ -48,6 +86,43 @@ html, body, [class*="css"], .stMarkdown, button, input, select, textarea {{ font
 .stApp {{ background: {ROSE_PALE}; }}
 .block-container {{ padding-top: 2.4rem; max-width: 1250px; }}
 h1, h2, h3 {{ color: {NOIR}; }}
+
+/* ---------- lisibilité : couleurs fixées, quel que soit le thème (clair ou sombre) ---------- */
+.stApp, [data-testid="stMain"] {{ color: {NOIR}; color-scheme: light; }}
+[data-testid="stHeader"] {{ background: {ROSE_PALE}; }}
+[data-testid="stMain"] :is(h1, h2, h3, h4, h5, h6, p, li, label, summary, small) {{ color: {NOIR}; }}
+[data-testid="stMain"] [data-testid="stWidgetLabel"] p {{ color: {NOIR}; }}
+[data-testid="stMain"] button[role="tab"] p {{ color: {NOIR}; }}
+[data-testid="stMain"] button[role="tab"][aria-selected="true"] p {{ color: {ROSE}; }}
+[data-testid="stMain"] [data-baseweb="select"] > div,
+[data-testid="stMain"] [data-baseweb="input"], [data-testid="stMain"] [data-baseweb="input"] > div,
+[data-testid="stMain"] input, [data-testid="stMain"] textarea {{ background: white; color: {NOIR}; border-color: {BORD}; }}
+[data-testid="stMain"] [data-baseweb="select"] div {{ background-color: white; color: {NOIR}; border-color: {BORD}; }}
+[data-testid="stMain"] [data-baseweb="select"] :is(span, input) {{ color: {NOIR}; -webkit-text-fill-color: {NOIR}; }}
+[data-testid="stMain"] [data-baseweb="select"] input::placeholder {{ color: {GRIS}; -webkit-text-fill-color: {GRIS}; }}
+[data-testid="stMain"] [data-baseweb="select"] [aria-hidden="true"], [data-testid="stMain"] [data-baseweb="select"] div[value] {{ color: {GRIS}; }}
+[data-testid="stMain"] [data-baseweb="select"] svg {{ fill: {NOIR}; color: {NOIR}; }}
+[data-testid="stMain"] [data-baseweb="select"] [data-baseweb="tag"] {{ background-color: {ROSE}; }}
+[data-testid="stMain"] [data-baseweb="select"] [data-baseweb="tag"] :is(span, div, svg) {{ background-color: transparent; color: white; fill: white; -webkit-text-fill-color: white; }}
+/* couleur principale rose même sans fichier de thème */
+[data-testid="stMain"] [data-baseweb="tab-highlight"] {{ background-color: {ROSE}; }}
+[data-testid="stMain"] [data-testid="stRadioOption"] > div > div:not([data-testid]) {{ background: white; box-shadow: inset 0 0 0 1px #B9A6B0; }}
+[data-testid="stMain"] [data-testid="stRadioOption"]:has(input:checked) > div > div:not([data-testid]) {{ background: {ROSE}; box-shadow: none; }}
+[data-testid="stMain"] [data-testid="stRadioOption"]:has(input:checked) > div > div:not([data-testid]) > div {{ background: white; }}
+[data-testid="stMain"] [data-testid="stSlider"] [role="slider"] {{ background-color: {ROSE}; }}
+[data-testid="stMain"] [data-testid="stSliderThumbValue"] {{ color: {ROSE}; }}
+[data-testid="stMain"] [data-testid="stCheckbox"] label:has(input:checked) > div:first-child {{ background-color: {ROSE}; }}
+[data-testid="stMain"] [data-testid="stProgress"] [role="progressbar"] > div > div > div {{ background-color: {ROSE}; }}
+[data-baseweb="popover"] ul, [data-baseweb="popover"] li {{ background: white; color: {NOIR}; }}
+[data-baseweb="popover"] li:hover {{ background: #FBEEF4; }}
+[data-testid="stMain"] [data-testid="stSliderThumbValue"], [data-testid="stMain"] [data-testid="stSliderTickBar"] * {{ color: {NOIR}; }}
+[data-testid="stMain"] [data-testid="stAlert"] :is(p, li) {{ color: {NOIR}; }}
+[data-testid="stMain"] [data-testid="stTooltipIcon"] svg {{ color: {GRIS}; stroke: {GRIS}; }}
+[data-testid="stMain"] a[data-testid^="stBaseLinkButton"] {{ background: white; border: 1px solid {BORD}; }}
+[data-testid="stMain"] a[data-testid^="stBaseLinkButton"] p {{ color: {NOIR}; }}
+[data-testid="stMain"] a[data-testid^="stBaseLinkButton"]:hover {{ border-color: {ROSE}; }}
+[data-testid="stMain"] [data-testid="stExpander"] summary :is(p, span, svg) {{ color: {NOIR}; }}
+[data-testid="stMain"] code {{ background: #FBEEF4; color: {ROSE_FONCE}; }}
 
 /* ---------- sidebar ---------- */
 section[data-testid="stSidebar"] {{ background: {NOIR}; }}
@@ -85,7 +160,7 @@ section[data-testid="stSidebar"] a[data-testid^="stBaseLinkButton"]:hover p {{ c
 .carte h3 {{ margin: 0 0 .25rem; font-size: 1rem; font-weight: 700; color: {NOIR}; padding: 0; }}
 .carte p {{ margin: 0; color: {GRIS}; font-size: .88rem; }}
 .carte .chiffre {{ font-family: 'DM Serif Display', serif; font-size: 2.2rem; color: {ROSE}; line-height: 1.15; }}
-.carte .petit {{ font-size: .78rem; color: #9A8892; margin-top: .6rem; }}
+.carte .petit {{ font-size: .78rem; color: #7D6B75; margin-top: .6rem; }}
 .carte a {{ color: {ROSE}; }}
 .etape {{ display: flex; gap: .9rem; padding: .9rem 0; border-bottom: 1px solid {BORD}; }}
 .etape:last-child {{ border-bottom: none; }}
@@ -122,21 +197,23 @@ def titre_section(texte):
 
 def style(fig, hauteur=380):
     fig.update_layout(
-        height=hauteur, margin=dict(l=10, r=10, t=50, b=10),
+        template="plotly_white", height=hauteur, margin=dict(l=20, r=20, t=60, b=20),
         paper_bgcolor="white", plot_bgcolor="white",
         font=dict(family="DM Sans, sans-serif", color=NOIR, size=12),
-        title=dict(font=dict(size=15, color=NOIR), x=0.01),
+        title=dict(font=dict(family="DM Serif Display, serif", size=17, color=NOIR), x=0.02),
         hoverlabel=dict(bgcolor=NOIR, font_color="white", bordercolor=NOIR),
         legend=dict(orientation="h", yanchor="bottom", y=1.0, xanchor="right", x=1, title=None),
         colorway=PALETTE,
     )
-    fig.update_xaxes(gridcolor="#F7E6EF", zerolinecolor=BORD, linecolor=BORD)
-    fig.update_yaxes(gridcolor="#F7E6EF", zerolinecolor=BORD, linecolor=BORD)
+    axes = dict(gridcolor="#F7E6EF", zerolinecolor=BORD, linecolor=BORD, automargin=True,
+                tickfont=dict(color=GRIS), title_font=dict(color=GRIS), title_standoff=12)
+    fig.update_xaxes(**axes)
+    fig.update_yaxes(**axes)
     return fig
 
 
 def afficher(fig, hauteur=380):
-    st.plotly_chart(style(fig, hauteur), width="stretch", config={"displaylogo": False})
+    st.plotly_chart(style(fig, hauteur), width="stretch", theme=None, config={"displaylogo": False})
 
 
 def fcfa(x):
